@@ -83,6 +83,7 @@ export default function Admin() {
     if (g.rsvp_estado === 'si') return a + Math.max(0, (g.cupo || 0) - (g.rsvp_cantidad_confirmada || 0));
     return a;
   }, 0);
+  const alcohol = guests.reduce((a, g) => a + (g.rsvp_estado === 'si' ? g.rsvp_alcohol_cantidad || 0 : 0), 0);
   const pendientes = guests.reduce((a, g) => a + (g.rsvp_estado === 'pendiente' ? g.cupo || 0 : 0), 0);
 
   if (!authed) {
@@ -114,6 +115,7 @@ export default function Admin() {
         <div className="stat-card"><div className="n">{invitadas}</div><div className="l">Invitadas</div></div>
         <div className="stat-card"><div className="n">{confirmadas}</div><div className="l">Confirmadas</div></div>
         <div className="stat-card"><div className="n">{declinaron}</div><div className="l">Declinaron</div></div>
+        <div className="stat-card"><div className="n">{alcohol}</div><div className="l">Consumen alcohol</div></div>
         <div className="stat-card"><div className="n">{pendientes}</div><div className="l">Sin responder</div></div>
       </div>
 
